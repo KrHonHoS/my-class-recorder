@@ -1,0 +1,27 @@
+FROM selenium/standalone-chrome:latest
+
+USER root
+
+# Instalamos Python, PIP, ffmpeg y herramientas de red necesarias
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    python3-full \
+    ffmpeg \
+    xdotool \
+    xvfb \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Instalamos Selenium y bibliotecas de Python necesarias
+# Usamos --break-system-packages porque en versiones nuevas de Debian/Ubuntu 
+# Python protege el entorno global.
+RUN pip3 install --no-cache-dir --break-system-packages \
+    selenium \
+    webdriver-manager \
+    undetected-chromedriver
+
+USER seluser
+
+# Directorio de trabajo para tus scripts
+WORKDIR /app
